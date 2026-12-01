@@ -97,7 +97,7 @@
 
 \begin{document}
 
-\title[Scaling recipes for single-cell models]{Scaling recipes for single-cell RNA sequencing foundation models: when do scaling laws hold?}
+\title[Formulation-dependent scaling laws]{Formulation-dependent scaling laws and principles for training single-cell foundation models}
 
 %%=============================================================%%
 %% GivenName	-> \fnm{Joergen W.}
@@ -121,11 +121,13 @@
 
 
 \author[1,2]{\fnm{Andrea} \sur{Tangherloni}}\email{andrea.tangherloni@unibocconi.it}
-\author*[1,2]{\fnm{Francesca Meteora} \sur{Buffa}}\email{francesca.buffa@ifom.eu}
+\author*[1,2,3]{\fnm{Francesca Meteora} \sur{Buffa}}\email{francesca.buffa@ifom.eu}
 
-\affil*[1]{\orgdiv{AI \& Systems Biology Lab}, \orgname{IFOM}, \orgaddress{\street{Via Adamello, 16}, \city{Milan}, \postcode{20139}, \state{Lombardy}, \country{Italy}}}
+\affil*[1]{\orgdiv{AI \& Systems Biology Lab}, \orgname{IFOM}, \orgaddress{\city{Milan}, \country{Italy}}}
 
-\affil[2]{\orgdiv{Computing Sciences Department}, \orgname{Bocconi University}, \orgaddress{\street{Via Sarfatti, 25}, \city{Milan}, \postcode{20136}, \state{Lombardy}, \country{Italy}}}
+\affil[2]{\orgdiv{Computing Sciences Department}, \orgname{Bocconi University}, \orgaddress{\city{Milan}, \country{Italy}}}
+
+\affil[3]{\orgdiv{Medical Sciences Division}, \orgname{University of Oxford}, \orgaddress{\city{Oxford}, \country{United Kingdom}}}
 
 
 %%==================================%%
@@ -134,14 +136,13 @@
 
 \abstract
 {
-Deep learning models exhibit empirical scaling laws whereby performance changes predictably with model size, dataset size, and training compute.
-Although these relationships are well established in domains such as language and image modelling, their applicability to biological data remains unclear.
-Here, we investigate scaling behaviour in foundation models trained on large collections of single-cell transcriptomes. 
-We show that pre-training loss decreases systematically with model capacity and training compute, exhibiting a power-law dependence on model size.
-The strength and regularity of these trends differ between model formulations.
-We identify and quantify empirical relationships linking the optimal learning rate and depth-to-width ratio to model size and depth or compute.
-These results demonstrate that scaling principles extend to transcriptomic modelling.
-More broadly, they provide a quantitative framework for estimating the expected returns from additional resources and selecting suitable hyperparameters and architectures, thereby supporting the development of increasingly capable foundation models for omics data.
+As deep learning models grow in size, data and compute, their performance typically follows predictable mathematical relationships known as scaling laws.
+These relationships are well established for language and vision models, but whether they extend to biological foundation models remains unclear.
+Here, we investigate scaling behaviour in models trained on 96 million single-cell RNA sequencing profiles.
+We show that pre-training loss decreases with model capacity and training compute, following a predictable power law in model size.
+Importantly, the strength of these laws depends on how gene expression is represented, with rank-based models scaling more cleanly than expression-based ones.
+We identify systematic relationships among optimal learning rate, model size and depth, and characterise how optimal depth-to-width ratios vary with model size and compute.
+Our results demonstrate that scaling principles extend to transcriptomic modelling under specific assumptions, and provide a quantitative basis for architectural design and resource allocation in single-cell foundation models.
 }
 
 \keywords{Transcriptomics, Scaling Laws, Foundation Model, Deep Learning}
@@ -360,6 +361,9 @@ These settings often require substantial model capacity and computational invest
 
 An important open question is why Ranked Gene Identity prediction exhibits substantially more regular scaling than Binned Gene Expression prediction. 
 A controlled interpolation between the two representations, for example, by progressively refining the expression discretisation towards a rank-based representation, could help determine whether the difference arises primarily from the input representation, the prediction objective, or their interaction.
+A related question is whether the more regular scaling of ranked-model loss translates into better representations of cell state.
+The two formulations reached similar BIOscores, although the cell-type annotations underlying this score may themselves reflect the expression patterns used to assign them.
+Comparing how much information each formulation retains about an independently measured property, such as surface protein abundance~\cite{Gowri2026}, across model sizes would test whether the two formulations also differ in how they scale on that task.
 
 The principal limitations of this approach are its empirical and setting-specific nature. 
 The fitted relationships provide no guarantee that observed trends will continue arbitrarily far beyond the range of model sizes and compute budgets examined. 
@@ -951,6 +955,15 @@ The authors declare no competing interests.
   \emph{\bibinfo{series}{Proceedings of Machine Learning Research}},
   \bibinfo{pages}{204--230} (\bibinfo{publisher}{PMLR}, \bibinfo{year}{2025}).
 \newblock \urlprefix\url{https://proceedings.mlr.press/v267/abnar25a.html}.
+
+\bibitem{Gowri2026}
+\bibinfo{author}{Gowri, G.} \emph{et~al.}
+\newblock \bibinfo{title}{A measurement noise scaling law for cellular
+  representation learning}.
+\newblock \emph{\bibinfo{journal}{Nat. Mach. Intell.}}
+  \textbf{\bibinfo{volume}{8}}, \bibinfo{pages}{1802--1811}
+  (\bibinfo{year}{2026}).
+\newblock \urlprefix\url{https://doi.org/10.1038/s42256-026-01332-7}.
 
 \bibitem{yang2022tensorprogramsvtuning}
 \bibinfo{author}{Yang, G.} \emph{et~al.}

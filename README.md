@@ -1,7 +1,10 @@
 # Transcriptomics scaling: paper reproduction
 
-Code, portable experiment configurations and processed data for **Scaling recipes
-for single-cell RNA sequencing foundation models: when do scaling laws hold?**
+Code, portable experiment configurations and processed data for **Formulation-dependent scaling laws and principles for training single-cell foundation models**
+
+## Preprint v2
+
+[Manuscript (PDF)](preprint/v2/manuscript.pdf) · [Supplementary Information (PDF)](preprint/v2/supplementary.pdf)
 
 ## Setup
 
